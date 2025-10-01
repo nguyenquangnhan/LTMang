@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WebRTC Whiteboard + A/V</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <h1>NhanMyRTC</h1>
+  <div class="room">
+     <span id="roomLabel"></span>
+  </div>
+</header>
+
+<main class="grid">
+  <section class="media">
+    <h2>Camera/Mic</h2>
+    <div class="videos">
+      <div class="video-col">
+        <h3>Me</h3>
+        <!-- 🔧 đổi id="me" -> id="localVideo" -->
+
+        <video id="me" autoplay playsinline muted></video>
+      </div>
+      <div class="video-col">
+        <h3>Peers</h3>
+        <div id="peers"></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="btnCam"> Cam</button>
+      <button id="btnMic"> Mic</button>
+    </div>
+  </section>
+
+
+  <section class="whiteboard">
+    <h2>Whiteboard</h2>
+    <div class="toolbar">
+      <label>Màu <input type="color" id="color" value="#222222"></label>
+      <label>Độ dày <input type="range" id="width" min="1" max="24" value="4"></label>
+      <button id="btnClear">Clear</button>
+    </div>
+    <canvas id="wb" width="1200" height="800"></canvas>
+  </section>
+</main>
+
+
+
+<!-- Load entrypoint -->
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
